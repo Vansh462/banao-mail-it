@@ -1,0 +1,28 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: sololearn
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: mail-sender
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: mail-it
+
+plugins:
+  - serverless-offline
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  environment:
+    BREVO_API_KEY: ${env:BREVO_API_KEY}
+    SENDER_EMAIL: ${env:SENDER_EMAIL}
+    SENDER_NAME: ${env:SENDER_NAME}
+  # Uncomment to easily set up a custom domain. Read the docs for more details:
+  # https://www.serverless.com/framework/docs/providers/aws/guide/domains
+  # domain: api.example.com
+
+functions:
+  sendEmail:
+    handler: handler.sendEmail
+    events:
+      - httpApi:
+          path: /send-email
+          method: post

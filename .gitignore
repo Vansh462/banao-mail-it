@@ -1,0 +1,12 @@
+# Environment variables with sensitive data
+mail-it/.env
+
+# Dependencies
+node_modules/
+
+# Serverless Framework generated directories
+.serverless/
+mail-it/.serverless/
+
+# Undefined directory (if generated or temporary)
+mail-it/undefined/
